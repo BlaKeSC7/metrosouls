@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://ccv0faykiuf7i"]
+
+[ext_resource type="Script" uid="uid://dt81cr45rb6o3" path="res://scripts/cofre.gd" id="1_p58p4"]
+[ext_resource type="Texture2D" uid="uid://dghtf76v471bp" path="res://assets/Cute_Fantasy_Free/Cute_Fantasy_Free/Outdoor_decoration/Chest.png" id="2_yqnvx"]
+[ext_resource type="Texture2D" uid="uid://yhcjmuw5qwmt" path="res://assets/Pixel Keys x16/Pixel Keys x16/Tiles White/pxkw_e.png" id="3_g6mv2"]
+[ext_resource type="PackedScene" uid="uid://lsvnmox4eyeg" path="res://assets/Cute_Fantasy_Free/Cute_Fantasy_Free/ui_cofre.tscn" id="4_tckg8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p58p4"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g6mv2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tckg8"]
+radius = 7.0
+
+[node name="cofre" type="StaticBody2D"]
+script = ExtResource("1_p58p4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_yqnvx")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+z_index = 1
+shape = SubResource("CircleShape2D_p58p4")
+
+[node name="Icono" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -19.995)
+texture = ExtResource("3_g6mv2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_g6mv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_tckg8")
+
+[node name="UI_Cofre" parent="." instance=ExtResource("4_tckg8")]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

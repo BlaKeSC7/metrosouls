@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://indicador_ejemplo"]
+
+[ext_resource type="Script" path="res://scripts/indicador_interaccion.gd" id="1_indicador"]
+
+[node name="IndicadorInteraccion" type="Sprite2D" parent="."]
+script = ExtResource("1_indicador")
+# Configurar estos iconos en el inspector:
+# icono_cofre = preload("res://assets/ui/icono_cofre.png")
+# icono_puerta = preload("res://assets/ui/icono_puerta.png") 
+# icono_generico = preload("res://assets/ui/icono_interaccion.png")

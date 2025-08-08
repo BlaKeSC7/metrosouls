@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnh7102jhskcp"]
+
+[ext_resource type="Script" uid="uid://csiiv2at5aqys" path="res://item_slot.gd" id="1_i83bl"]
+[ext_resource type="Texture2D" uid="uid://78gt8m8i2c73" path="res://assets/IconGodotNode/IconGodotNode/node/icon_sword.png" id="2_7v0y0"]
+
+[node name="ItemSlot" type="TextureButton"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_i83bl")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_7v0y0")

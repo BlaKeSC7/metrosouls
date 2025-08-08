@@ -1,0 +1,108 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqxvhxqxqxqxq"]
+
+[ext_resource type="Script" uid="uid://dt81cr45rb6o3" path="res://scripts/cofre.gd" id="1_0x0x0"]
+[ext_resource type="Texture2D" uid="uid://dghtf76v471bp" path="res://assets/Cute_Fantasy_Free/Cute_Fantasy_Free/Outdoor_decoration/Chest.png" id="2_0x0x0"]
+[ext_resource type="Script" path="res://ui_cofre.gd" id="3_0x0x0"]
+[ext_resource type="Texture2D" path="res://assets/IconGodotNode/IconGodotNode/node/icon_key.png" id="4_0x0x0"]
+
+[node name="Cofre" type="StaticBody2D"]
+script = ExtResource("1_0x0x0")
+nombre_objeto = "Cofre del Tesoro"
+descripcion = "Un cofre misterioso que podría contener tesoros"
+contiene_oro = 100
+contiene_items = ["Espada de Hierro", "Poción de Vida", "Escudo de Madera", "Pergamino Mágico"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_0x0x0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_0x0x0")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_1x0x0")
+
+[node name="Icono" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -40)
+texture = ExtResource("4_0x0x0")
+scale = Vector2(0.5, 0.5)
+
+[node name="UI_Cofre" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("3_0x0x0")
+
+[node name="Panel" type="Panel" parent="UI_Cofre"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = 250.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI_Cofre/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+
+[node name="Label" type="Label" parent="UI_Cofre/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Cofre del Tesoro"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI_Cofre/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ChestContainer" type="VBoxContainer" parent="UI_Cofre/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="UI_Cofre/Panel/VBoxContainer/ChestContainer"]
+layout_mode = 2
+text = "Contenido del Cofre:"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="UI_Cofre/Panel/VBoxContainer/ChestContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 4
+
+[node name="HSeparator2" type="HSeparator" parent="UI_Cofre/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="PlayerInventory" type="VBoxContainer" parent="UI_Cofre/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="UI_Cofre/Panel/VBoxContainer/PlayerInventory"]
+layout_mode = 2
+text = "Tu Inventario:"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="UI_Cofre/Panel/VBoxContainer/PlayerInventory"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 9
+
+[node name="Button" type="Button" parent="UI_Cofre/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Cerrar"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0x0x0"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1x0x0"]
+size = Vector2(40, 40)
+
