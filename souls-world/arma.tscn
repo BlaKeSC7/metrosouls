@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://brudectj1b32"]
+
+[ext_resource type="Script" uid="uid://kd3k8c6orbxp" path="res://arma.gd" id="1_vp40w"]
+[ext_resource type="Texture2D" uid="uid://oa1x7m00qwb0" path="res://assets/fantasy-weapon-icons-free/Individual/Black_Outline/weapon_000.png" id="2_uya3a"]
+
+[node name="arma" type="Node2D"]
+script = ExtResource("1_vp40w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_uya3a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

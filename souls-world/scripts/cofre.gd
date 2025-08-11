@@ -64,7 +64,7 @@ func _process(delta):
 
 func _on_area_2d_body_entered(body):
 	print("=== JUGADOR ENTRÓ AL ÁREA ===")
-	if body.name == "Player":
+	if body.name == "Jugador":
 		player_in_range = true
 		print("Player detectado en el área")
 		# Mostrar icono de interacción
@@ -74,7 +74,7 @@ func _on_area_2d_body_entered(body):
 
 func _on_area_2d_body_exited(body):
 	print("=== JUGADOR SALIÓ DEL ÁREA ===")
-	if body.name == "Player":
+	if body.name == "Jugador":
 		player_in_range = false
 		print("Player salió del área")
 		# Ocultar icono de interacción
